@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Website for discovering/browsing lifestyle products.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-the-frontend-catalog-browsing-experience-a-home-catalog-page-that-shows-a-searchable-filterable-grid-of-lifestyle-products-with-category-filter-tag-filter-price-range-filter-sort-control-and-pagination-or-infinite-loading",
+      "title": "Implement the frontend catalog browsing experience: a home/catalog page that shows a searchable, filterable grid of lifestyle products with category filter, tag filter, price range filter, sort control, and pagination or infinite loading.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-product-details-view-that-opens-when-a-product-is-selected-showing-product-image-name-brand-price-category-tags-description-and-related-products-from-the-same-category",
+      "title": "Add a product details view that opens when a product is selected, showing product image, name, brand, price, category, tags, description, and related products from the same category.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-consistent-visual-theme-for-the-app-colors-typography-spacing-components-suitable-for-a-lifestyle-product-discovery-site-and-apply-it-across-all-pages-avoid-blue-purple-as-the-primary-palette-use-a-warm-modern-editorial-style-e-g-cream-backgrounds-charcoal-text-sage-terracotta-accents",
+      "title": "Add a consistent visual theme for the app (colors, typography, spacing, components) suitable for a lifestyle product discovery site, and apply it across all pages. Avoid blue/purple as the primary palette; use a warm, modern editorial style (e.g., cream backgrounds, charcoal text, sage/terracotta accents).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-images-for-branding-and-catalog-presentation-and-render-them-from-frontend-static-assets-under-frontend-public-assets-generated",
+      "title": "Generate and include required static images for branding and catalog presentation, and render them from frontend static assets under frontend/public/assets/generated.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-admin-add-product-page-that-lets-a-user-create-a-new-product-via-a-form-and-submit-it-to-the-backend-using-the-existing-addproduct-method",
+      "title": "Add a new Admin Add Product page that lets a user create a new product via a form and submit it to the backend using the existing addProduct method.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-wire-the-admin-form-into-the-existing-frontend-data-layer-by-adding-a-react-query-mutation-hook-for-creating-products-and-ensure-relevant-product-list-queries-are-refreshed-after-a-successful-create",
+      "title": "Wire the admin form into the existing frontend data layer by adding a React Query mutation hook for creating products and ensure relevant product list queries are refreshed after a successful create.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-navigation-access-to-the-admin-add-product-page-from-the-app-shell",
+      "title": "Add navigation access to the Admin Add Product page from the app shell.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website to find/browse lifestyle products (product discovery/catalog).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Create backend data models and query APIs for a lifestyle product catalog, including: Product (id, name, brand, price, currency, category, tags, description, imageUrl, rating optional, createdAt), Category (id, name), and read-only endpoints to list categories, list products (with pagination), get a product by id, and search/filter products by query text, category, tags, and price range.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add an admin page/UI to add products to the catalog (create new Product entries via a form instead of backend-only method).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Lifestyle products discovery website (catalog, search, filters, product details)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

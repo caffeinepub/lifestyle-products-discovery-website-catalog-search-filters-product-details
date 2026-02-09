@@ -1,0 +1,77 @@
+{
+  "kind": "build_request",
+  "title": "Add an admin page for adding products to the catalog",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "text": "Add a new Admin Add Product page that lets a user create a new product via a form and submit it to the backend using the existing addProduct method.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Add an admin page to add products"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new route (e.g., \"/admin\") exists and renders an Admin Add Product page.",
+        "The page contains a product creation form with inputs for: id (Nat), name, brand, price (number), currency, category (select from existing categories), tags (multi-value), description, imageUrl, and optional rating.",
+        "On submit, the frontend calls the backend addProduct with a complete Product payload including createdAt.",
+        "If addProduct traps (e.g., duplicate ID), the UI shows a clear error message in English and does not navigate away.",
+        "On success, the UI shows a success message in English and provides an easy way to go back to the catalog (and/or view the created product)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Wire the admin form into the existing frontend data layer by adding a React Query mutation hook for creating products and ensure relevant product list queries are refreshed after a successful create.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Add an admin page to add products"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new React Query mutation (e.g., in frontend/src/hooks/useQueries.ts or a new hooks file) exists to call actor.addProduct.",
+        "After a successful product create, catalog/search/product-detail related queries are invalidated/refetched so the new product can appear without a hard reload.",
+        "The admin page uses the mutation hook and shows loading/disabled submit state while the request is in-flight."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add navigation access to the Admin Add Product page from the app shell.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Add an admin page to add products"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The header navigation includes an \"Admin\" link/button that navigates to the admin add product route.",
+        "User-facing text for the navigation item is in English and matches the existing warm editorial theme styling.",
+        "Navigation does not require editing any files under frontend/src/components/ui or other immutable paths."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single-actor Motoko canister; do not introduce additional backend services.",
+    "Do not edit files under frontend immutable paths (e.g., frontend/src/hooks/useInternetIdentity.ts(x), frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui). Compose existing UI components instead.",
+    "Use English for all user-facing UI text."
+  ],
+  "nonGoals": [
+    "Implementing role-based access control, admin user management, or permissions enforcement beyond providing an admin UI page.",
+    "Adding product image upload/storage; the form uses an imageUrl string as provided.",
+    "Adding category management UI (creating/editing categories) unless explicitly requested."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

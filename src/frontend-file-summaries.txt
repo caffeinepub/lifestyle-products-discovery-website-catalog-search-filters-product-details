@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining routes for catalog, product detail, admin add product, and not-found pages, all wrapped in AppLayout.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching categories, products, searching, product details, related products, and a new mutation hook for adding products with automatic query invalidation.",
+  "frontend/src/hooks/useCatalogQuery.ts": "Custom hook that combines search/filter state with debounced queries and client-side sorting for the catalog page.",
+  "frontend/src/lib/catalogSort.ts": "Sort options configuration and helper functions for product catalog sorting (newest, price ascending/descending, name).",
+  "frontend/src/components/layout/AppLayout.tsx": "Root layout component that wraps all pages with Header, main content area, and Footer using TanStack Router Outlet.",
+  "frontend/src/components/layout/Header.tsx": "Sticky header component displaying the Lifestylia logo and navigation with home and admin buttons.",
+  "frontend/src/components/layout/Footer.tsx": "Footer component with copyright notice and caffeine.ai attribution link with heart icon.",
+  "frontend/src/pages/CatalogPage.tsx": "Main catalog page with hero banner, search bar, sort controls, filters sidebar, and product grid displaying all lifestyle products.",
+  "frontend/src/pages/ProductDetailPage.tsx": "Product detail page showing full product information, images, ratings, tags, description, and related products section.",
+  "frontend/src/pages/NotFoundProduct.tsx": "Error page displayed when a product ID is invalid or not found, with a button to return to the catalog.",
+  "frontend/src/components/catalog/CatalogFilters.tsx": "Sidebar filter panel with category select, tag badges, price range inputs, and clear filters functionality.",
+  "frontend/src/components/catalog/ProductGrid.tsx": "Responsive grid layout for product cards with loading skeletons, error states, and empty state messaging.",
+  "frontend/src/components/catalog/ProductCard.tsx": "Individual product card component displaying image, brand, name, category, tags, rating, and price with hover effects.",
+  "frontend/src/components/catalog/RelatedProducts.tsx": "Section component that displays up to 4 related products from the same category in a grid layout.",
+  "frontend/src/index.css": "Global styles with warm editorial OKLCH color palette (cream/charcoal/sage/terracotta) for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom fonts (Inter/Lora), warm color tokens, custom shadows, and design system utilities.",
+  "frontend/src/pages/AdminAddProductPage.tsx": "Admin page with a comprehensive form for adding new products, including validation, error handling, success feedback, and navigation back to catalog."
+}

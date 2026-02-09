@@ -1,0 +1,67 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Admin Add Product page with React Query create mutation and navigation",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "summary": "Create an Admin Add Product page with a complete product form that submits via existing backend addProduct and shows success/error feedback.",
+      "acceptanceCriteria": [
+        "A new route (e.g., \"/admin\") exists and renders an Admin Add Product page.",
+        "The page contains a product creation form with inputs for: id (Nat), name, brand, price (number), currency, category (select from existing categories), tags (multi-value), description, imageUrl, and optional rating.",
+        "On submit, the frontend calls the backend addProduct with a complete Product payload including createdAt.",
+        "If addProduct traps (e.g., duplicate ID), the UI shows a clear error message in English and does not navigate away.",
+        "On success, the UI shows a success message in English and provides an easy way to go back to the catalog (and/or view the created product)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminAddProductPage.tsx",
+          "operation": "create",
+          "description": "Add an Admin Add Product page with a form for all required Product fields, using existing warm editorial styling. Use shadcn-ui components (e.g., Button/Input/Select/Textarea/Alert if available) to compose the UI (do not edit any files under frontend/src/components/ui). Verify the component's usage instructions before implementing. Fetch categories for the category select using the existing categories query hook, submit via the create-product mutation hook, generate createdAt on submit, and render English success/error messaging with a clear path back to the catalog (and optionally a link to the created product)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register a new TanStack Router route at \"/admin\" that renders AdminAddProductPage, and ensure it is part of the route tree so it is reachable via navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add a React Query mutation hook to call actor.addProduct and invalidate relevant product queries after create.",
+      "acceptanceCriteria": [
+        "A new React Query mutation (e.g., in frontend/src/hooks/useQueries.ts or a new hooks file) exists to call actor.addProduct.",
+        "After a successful product create, catalog/search/product-detail related queries are invalidated/refetched so the new product can appear without a hard reload.",
+        "The admin page uses the mutation hook and shows loading/disabled submit state while the request is in-flight."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add a React Query mutation hook (e.g., useAddProductMutation) that calls actor.addProduct. On success, invalidate/refetch product list and search-related query keys (and any product-detail/related keys as appropriate) so newly created items appear without a hard reload. Keep integration compatible with the existing useActor hook and existing query keys."
+        },
+        {
+          "path": "frontend/src/pages/AdminAddProductPage.tsx",
+          "operation": "modify",
+          "description": "Wire the page submit handler to the new create-product mutation hook and reflect in-flight state by disabling the submit button and showing an English loading indicator/message. Use shadcn-ui Button (and any other composed UI elements) for consistent styling; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add an Admin navigation entry in the app header to access the Admin Add Product page.",
+      "acceptanceCriteria": [
+        "The header navigation includes an \"Admin\" link/button that navigates to the admin add product route.",
+        "User-facing text for the navigation item is in English and matches the existing warm editorial theme styling.",
+        "Navigation does not require editing any files under frontend/src/components/ui or other immutable paths."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Add an \"Admin\" navigation control that uses TanStack Router navigation to go to \"/admin\". Compose with existing shadcn-ui Button styling (without modifying any frontend/src/components/ui files). Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

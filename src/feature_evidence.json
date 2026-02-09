@@ -1,0 +1,61 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-new-admin-add-product-page-that-lets-a-user-create-a-new-product-via-a-form-and-submit-it-to-the-backend-using-the-existing-addproduct-method",
+      "featureTitle": "Add a new Admin Add Product page that lets a user create a new product via a form and submit it to the backend using the existing addProduct method.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/AdminAddProductPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-wire-the-admin-form-into-the-existing-frontend-data-layer-by-adding-a-react-query-mutation-hook-for-creating-products-and-ensure-relevant-product-list-queries-are-refreshed-after-a-successful-create",
+      "featureTitle": "Wire the admin form into the existing frontend data layer by adding a React Query mutation hook for creating products and ensure relevant product list queries are refreshed after a successful create.",
+      "files": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/AdminAddProductPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-navigation-access-to-the-admin-add-product-page-from-the-app-shell",
+      "featureTitle": "Add navigation access to the Admin Add Product page from the app shell.",
+      "files": [
+        "frontend/src/components/layout/Header.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
